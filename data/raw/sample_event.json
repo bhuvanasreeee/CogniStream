@@ -1,0 +1,11 @@
+{
+    "event_id": "EVT001",
+    "developer_id": "DEV001",
+    "source": "IDE",
+    "event_type": "code_edit",
+    "timestamp": "2026-12-16T10:30:00",
+    "details": {
+        "file": "main.py",
+        "action": "edit"
+    }
+}

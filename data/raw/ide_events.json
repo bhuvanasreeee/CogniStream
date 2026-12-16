@@ -1,0 +1,35 @@
+[
+    {
+        "event_id": "IDE001",
+        "developer_id": "DEV001",
+        "source": "IDE",
+        "event_type": "coding_started",
+        "timestamp": "2026-12-16T09:30:00",
+        "details": {
+            "editor": "VS Code",
+            "file": "main.py"
+        }
+    },
+    {
+        "event_id": "IDE002",
+        "developer_id": "DEV001",
+        "source": "IDE",
+        "event_type": "code_edit",
+        "timestamp": "2026-12-16T10:30:00",
+        "details": {
+            "editor": "VS Code",
+            "file": "main.py"
+        }
+    },
+    {
+        "event_id": "IDE003",
+        "developer_id": "DEV001",
+        "source": "IDE",
+        "event_type": "coding_stopped",
+        "timestamp": "2026-12-16T11:30:00",
+        "details": {
+            "editor": "VS Code",
+            "file": "main.py"
+        }
+    }
+]
