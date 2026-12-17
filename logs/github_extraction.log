@@ -1,0 +1,3 @@
+2026-12-17 19:57:13,610 - INFO - GitHub extraction successful!
+2026-12-17 19:57:13,611 - INFO - Total events extracted: 2
+2026-12-17 19:57:13,612 - INFO - Output file: data\processed\github_extracted.json
