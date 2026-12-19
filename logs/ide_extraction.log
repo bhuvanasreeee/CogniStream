@@ -1,0 +1,3 @@
+2026-12-19 21:33:30,505 - INFO - IDE extraction successful!
+2026-12-19 21:33:30,506 - INFO - Total events extracted: 3
+2026-12-19 21:33:30,507 - INFO - Output file: data\processed\ide_extracted.json
