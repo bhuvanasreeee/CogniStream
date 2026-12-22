@@ -1,0 +1,149 @@
+# CogniStream – Development Log
+
+This document records the daily development progress of CogniStream throughout its 28-day development roadmap.
+
+## Week 1 – Project Foundation and Data Extraction
+
+### Day 1 – Project Setup (15 December 2026)
+
+- Created and cloned the CogniStream GitHub repository.
+- Established the initial project folder structure.
+- Created a Python virtual environment.
+- Installed initial Python dependencies.
+- Created `.gitignore` and `requirements.txt`.
+- Verified the Python environment.
+- Completed the initial GitHub commit and push.
+
+**Status:** Completed.
+
+### Day 2 – Configuration and Event Schema (16 December 2026)
+
+- Created `.env.example` for project configuration.
+- Implemented `config.py` to load project settings.
+- Designed a common developer activity event schema.
+- Created event validation logic.
+- Prepared sample JSON datasets for GitHub, Slack and IDE events.
+- Implemented validation for all seven sample events.
+- Committed and pushed the changes.
+
+**Status:** Completed.
+
+### Day 3 – GitHub Event Extraction (17 December 2026)
+
+- Developed `ingestion/github_extractor.py`.
+- Read mock GitHub activity events from JSON.
+- Generated processed GitHub event output.
+- Implemented extraction logging.
+- Successfully extracted two sample events.
+- Committed and pushed the changes.
+
+**Status:** Completed.
+
+### Day 4 – Slack Event Extraction (18 December 2026)
+
+- Developed `ingestion/slack_extractor.py`.
+- Read mock Slack activity events.
+- Generated processed Slack event output.
+- Implemented extraction logging.
+- Successfully extracted two sample events.
+- Committed and pushed the changes.
+
+**Status:** Completed.
+
+### Day 5 – IDE Activity Extraction (19 December 2026)
+
+- Developed `ingestion/ide_extractor.py`.
+- Read mock IDE activity events.
+- Generated processed IDE event output.
+- Implemented extraction logging.
+- Successfully extracted three sample events.
+- Committed and pushed the changes.
+
+**Status:** Completed.
+
+### Day 6 – Apache Airflow Setup and Orchestration (20–21 December 2026)
+
+- Installed and configured Docker Desktop with the WSL2 backend.
+- Downloaded the Apache Airflow 3.4.1 Docker Compose configuration.
+- Configured Airflow services and project directory mounting.
+- Initialized the Airflow environment successfully.
+- Created the DAG `cognistream_daily_extraction`.
+- Configured three extraction tasks:
+  - `extract_github_events`
+  - `extract_slack_events`
+  - `extract_ide_events`
+- Configured daily scheduling and task retry settings.
+- Verified that Airflow detected the DAG.
+- Triggered a manual DAG run successfully.
+- Verified all three extraction output files and their logs.
+- Committed and pushed the Airflow implementation.
+
+**Status:** Completed – Manual orchestration verified.
+
+### Day 7 – React, Vite and Tremor Frontend Setup (22 December 2026)
+
+- Verified the Airflow environment and inspected DAG execution.
+- Created the React frontend using Vite.
+- Installed Node.js and npm dependencies.
+- Configured React 18.3.1 for Tremor compatibility.
+- Installed and configured Tailwind CSS.
+- Installed Tremor React components.
+- Created an initial dashboard component in `frontend/src/App.jsx`.
+- Added a sample Total Commits metric card.
+- Started the Vite development server.
+- Verified the frontend at `http://localhost:5173/`.
+- Confirmed that the Tremor card rendered successfully.
+
+**Status:** Completed – Initial frontend foundation established.
+
+**Note:** The displayed commit metric is temporary test data, not a live GitHub metric.
+
+## Week 1 Summary
+
+The first week established the project foundation, mock developer activity extraction pipelines, Airflow orchestration, and the initial React dashboard.
+
+### Completed components
+
+- Python project environment and configuration.
+- Common developer activity event schema.
+- Mock GitHub, Slack and IDE extractors.
+- Apache Airflow environment and daily extraction DAG.
+- React + Vite frontend.
+- Tailwind CSS and Tremor React setup.
+
+### Known issue
+
+The scheduled Airflow run on 22 December 2026 encountered task execution API timeouts. A subsequent manual DAG run completed successfully. Scheduled execution reliability still requires further verification.
+
+## Upcoming Development
+
+### Week 2 – Analytical Database and Data Processing
+
+- Set up ClickHouse.
+- Design analytical event tables.
+- Clean and transform JSON event data using Polars.
+- Load processed events into ClickHouse.
+- Develop initial dashboard metrics.
+
+### Week 3 – Flow-State and Context-Switching Analytics
+
+- Develop uninterrupted flow-block detection.
+- Implement SQL and Polars analytical logic.
+- Identify context switches and workflow interruptions.
+- Calculate flow-state metrics.
+- Integrate analytical results into dashboard charts.
+
+### Week 4 – Backend Integration and Final Dashboard
+
+- Develop the FastAPI backend.
+- Connect FastAPI to ClickHouse.
+- Create secure analytical API endpoints.
+- Integrate backend data with React.
+- Polish and test the complete dashboard.
+- Prepare the final project review.
+
+---
+
+**Project:** CogniStream  
+**Development Period:** 15 December 2026 – 11 January 2027  
+**Roadmap:** 28 Days

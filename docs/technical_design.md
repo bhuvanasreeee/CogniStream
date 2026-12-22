@@ -1,0 +1,210 @@
+# CogniStream – Technical Design
+
+## 1. Project Overview
+
+CogniStream is a developer workflow analytics platform that combines activity events from GitHub, Slack and IDE environments to analyse workflow patterns, interruptions and estimated focus periods.
+
+The system uses a data engineering pipeline to collect, process, store and visualize developer activity data.
+
+## 2. System Architecture
+
+### Planned Data Flow
+
+```text
+GitHub Events ─────┐
+Slack Events ──────┼──> Python Extractors
+IDE Events ────────┘
+                         |
+                         v
+                  Apache Airflow
+                  (Orchestration)
+                         |
+                         v
+                  Raw Event Data
+                         |
+                         v
+                  Polars Processing
+                         |
+                         v
+                    ClickHouse
+                  (OLAP Database)
+                         |
+                         v
+                    FastAPI
+                   (Backend)
+                         |
+                         v
+                 React + Tremor
+                   Dashboard
+```
+
+## 3. Technology Responsibilities
+|----------------|------------------------------------------------|
+|   Technology   |            Responsibility                      |
+|----------------|------------------------------------------------| 
+| Python         |  Event extraction and processing               |
+| Apache Airflow |  Daily workflow scheduling and orchestration   |
+| Polars         |  Data cleaning and transformation              |
+| ClickHouse     |  Analytical event storage and queries          |
+| SQL            |  Flow-state and context-switching calculations |
+| FastAPI        |  Backend API and data delivery                 |
+| React          |  Dashboard user interface                      |
+| Vite           |  Frontend development and build                |
+| Tremor React   |  Dashboard cards and charts                    |
+| Tailwind CSS   |  Frontend styling                              |
+|----------------|------------------------------------------------|
+## 4. Event Sources
+
+### GitHub Events
+
+Mock GitHub events currently include:
+
+- Commit events
+- Pull request events
+
+### Slack Events
+
+Mock Slack events currently include:
+
+- Message events
+- Mention events
+
+### IDE Events
+
+Mock IDE events currently include:
+
+- Coding started
+- Code editing
+- Coding stopped
+
+## 5. Common Event Schema
+
+All event sources follow a common event structure.
+|--------------|-------------------------------------------|
+| Field        |  Description                              |
+|--------------|-------------------------------------------|
+| event_id     | Unique event identifier                   |
+| developer_id | Developer identifier                      |
+| source       | Event source such as GitHub, Slack or IDE |
+| event_type   | Type of activity                          |
+| timestamp    | Date and time of event                    |
+| details      | Additional event information              |
+|--------------|-------------------------------------------|
+### Example Event
+
+```json
+{
+  "event_id": "EVT001",
+  "developer_id": "DEV001",
+  "source": "IDE",
+  "event_type": "code_edit",
+  "timestamp": "2026-12-16T10:30:00",
+  "details": {
+    "file": "main.py",
+    "action": "edit"
+  }
+}
+```
+
+## 6. Data Extraction Design
+
+Three Python extraction scripts have been implemented:
+
+- `ingestion/github_extractor.py`
+- `ingestion/slack_extractor.py`
+- `ingestion/ide_extractor.py`
+
+Each extractor reads its respective mock JSON input, generates processed output and records execution information in a log file.
+
+### Current Output Locations
+
+```text
+data/
+├── raw/
+└── processed/
+    ├── github_extracted.json
+    ├── slack_extracted.json
+    └── ide_extracted.json
+```
+
+## 7. Workflow Orchestration
+
+Apache Airflow manages the extraction workflow through the DAG:
+
+`cognistream_daily_extraction`
+
+The DAG contains three independent tasks:
+
+1. `extract_github_events`
+2. `extract_slack_events`
+3. `extract_ide_events`
+
+The workflow is configured for daily scheduling, with one retry and a two-minute retry delay.
+
+Manual DAG execution has been verified successfully. Scheduled execution reliability is still under verification.
+
+## 8. Frontend Design
+
+The initial frontend is built with:
+
+- React 18.3.1
+- Vite
+- Tailwind CSS
+- Tremor React
+
+The current test interface contains a sample Total Commits metric card.
+
+The sample value is temporary and will later be replaced by actual aggregated data.
+
+## 9. Planned Analytics
+
+The later implementation will include:
+
+- Total developer commits.
+- IDE activity duration.
+- Uninterrupted focus blocks.
+- Context-switching frequency.
+- Slack interruptions during coding sessions.
+- Flow-state duration estimates.
+- Workflow interruption patterns.
+
+Focus and cognitive-load indicators will be treated as estimates derived from activity logs, not direct measurements of mental states.
+
+## 10. Planned Backend and Database
+
+### ClickHouse
+
+Will store structured developer activity events and aggregated analytical data.
+
+### Polars
+
+Will clean, transform and prepare event data for analytical processing.
+
+### FastAPI
+
+Will expose aggregated ClickHouse results through backend API endpoints to the React dashboard.
+
+## 11. Security and Configuration
+
+- Environment variables will be used for configuration.
+- Secret credentials must not be committed to GitHub.
+- Database and API configuration will be separated from application logic.
+- Backend endpoints will expose only the required analytical data.
+
+## 12. Current Technical Status
+
+**Implemented:**
+- Python environment and configuration.
+- Common event schema and validation.
+- Mock GitHub, Slack and IDE extraction.
+- Airflow orchestration foundation.
+- React + Vite frontend.
+- Tailwind CSS and Tremor installation.
+
+**Upcoming:**
+- ClickHouse integration.
+- Polars processing pipeline.
+- Analytical SQL queries.
+- Flow-state and context-switch detection.
+- FastAPI backend.
+- Complete dashboard integration.
