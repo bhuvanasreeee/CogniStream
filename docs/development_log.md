@@ -143,6 +143,24 @@ The scheduled Airflow run on 22 December 2026 encountered task execution API tim
 - Prepare the final project review.
 
 ---
+## Day 8 – 23 December 2026: ClickHouse Database Setup
+
+### Work Completed
+- Set up ClickHouse using Docker Compose.
+- Created `database/docker-compose.yml`.
+- Started the ClickHouse server successfully.
+- Configured persistent Docker volume storage for database data.
+- Verified the ClickHouse container was running.
+- Checked the installed ClickHouse version: 26.12.4.14.
+- Created the `cognistream` database.
+- Verified the database using `SHOW DATABASES`.
+- Successfully executed a test SQL query.
+
+### Outcome
+ClickHouse is running successfully, and the CogniStream database is ready for developer activity event storage and analytics.
+
+### Next Step
+Create the event tables and define the database schema.
 
 **Project:** CogniStream  
 **Development Period:** 15 December 2026 – 11 January 2027  

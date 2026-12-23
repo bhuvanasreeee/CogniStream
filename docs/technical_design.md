@@ -208,3 +208,17 @@ Will expose aggregated ClickHouse results through backend API endpoints to the R
 - Flow-state and context-switch detection.
 - FastAPI backend.
 - Complete dashboard integration.
+### ClickHouse Database Setup
+
+- Deployment: Docker Compose
+- Docker image: `clickhouse/clickhouse-server:latest`
+- Container name: `cognistream-clickhouse`
+- HTTP port: 8123
+- Native port: 9000
+- Database name: `cognistream`
+- Persistent storage: `clickhouse_data` Docker volume
+- Verified ClickHouse version: 26.12.4.14
+
+The ClickHouse server was started successfully, and database connectivity was verified using the ClickHouse command-line client.
+
+Event table creation and data ingestion will be completed in the next development steps.
