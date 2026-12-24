@@ -161,6 +161,35 @@ ClickHouse is running successfully, and the CogniStream database is ready for de
 
 ### Next Step
 Create the event tables and define the database schema.
+## Day 9 – 24 December 2026: ClickHouse Event Schema and Data Storage
+
+### Work Completed
+- Started the existing ClickHouse Docker container.
+- Verified the existing `cognistream` database.
+- Created the unified `developer_events` table.
+- Defined six columns: event_id, developer_id, source, event_type, timestamp and details.
+- Used the MergeTree table engine with developer and timestamp ordering.
+- Inserted seven sample developer activity events.
+- Stored events from GitHub, Slack and IDE sources.
+- Verified all inserted records using SELECT.
+- Executed SQL aggregation to count events by source.
+
+### Event Distribution
+
+|--------|------------------|
+| Source | Number of Events |
+|--------|------------------|
+| GitHub |        2         |
+| IDE    |        3         |
+| Slack  |        2         |
+| Total  |        7         |
+|--------|------------------|
+
+### Outcome
+Successfully created and tested the unified ClickHouse event storage table. Developer activity events from multiple sources can now be stored and queried using SQL.
+
+### Next Step
+Prepare Polars-based JSON event cleaning and transformation.
 
 **Project:** CogniStream  
 **Development Period:** 15 December 2026 – 11 January 2027  

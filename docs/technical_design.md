@@ -222,3 +222,31 @@ Will expose aggregated ClickHouse results through backend API endpoints to the R
 The ClickHouse server was started successfully, and database connectivity was verified using the ClickHouse command-line client.
 
 Event table creation and data ingestion will be completed in the next development steps.
+### Developer Activity Event Table
+
+**Table name:** `developer_events`
+
+**Database:** `cognistream`
+
+**Storage engine:** MergeTree
+
+**Sorting key:** `(developer_id, timestamp, event_id)`
+
+|--------------|------------------------|------------------------------|
+| Column       | Data Type              | Description                  |
+|--------------|------------------------|------------------------------|
+| event_id     |   String               | Unique event identifier      |
+| developer_id |   String               | Developer identifier         |
+| source       | LowCardinality(String) | GitHub, Slack or IDE         |
+| event_type   | LowCardinality(String) | Type of developer activity   |
+| timestamp    |  DateTime              | Event date and time          |
+| details      |   String               | Additional event information |
+|--------------|------------------------|------------------------------|
+
+**Sample data verification:**
+- GitHub: 2 events
+- Slack: 2 events
+- IDE: 3 events
+- Total: 7 events
+
+The table was successfully created, populated and tested using ClickHouse SQL queries.
