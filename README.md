@@ -102,7 +102,31 @@ The planned data flow is:
 | Total  |        7                |
 |--------|-------------------------|
 
-**Week 2 Progress:** ClickHouse database setup and unified developer activity event storage have been completed. Polars-based data cleaning and transformation are the next tasks.
+#### Day 10 – Polars Event Cleaning and Transformation
+
+- Verified the Polars installation.
+- Inspected the extracted GitHub, Slack and IDE JSON files.
+- Created `processing/clean_events.py`.
+- Combined the three extracted event datasets using Polars.
+- Validated required event fields.
+- Converted nested details objects into JSON strings.
+- Converted timestamps into datetime values.
+- Removed duplicate event IDs.
+- Sorted events chronologically.
+- Saved the cleaned dataset as a Parquet file.
+- Verified the output using Polars.
+
+**Day 10 Outcome:**
+Successfully processed seven sample developer activity events using Polars.
+
+**Output:** `data/processed/cleaned_developer_events.parquet`
+
+- GitHub: 2 events
+- Slack: 2 events
+- IDE: 3 events
+- Duplicate events removed: 0
+
+**Week 2 Progress:** ClickHouse database setup, unified event storage, and Polars-based event cleaning and transformation have been completed. Loading cleaned data into ClickHouse and building initial dashboard metrics are the next tasks.
 
 ### Current Implementation Status
 |---------------------------------------------|-----------------------------------------------------------------|

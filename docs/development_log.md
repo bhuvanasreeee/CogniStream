@@ -191,6 +191,40 @@ Successfully created and tested the unified ClickHouse event storage table. Deve
 ### Next Step
 Prepare Polars-based JSON event cleaning and transformation.
 
+## Day 10 – 25 December 2026: Polars Event Cleaning and Transformation
+
+### Work Completed
+- Verified the existing Polars installation.
+- Inspected extracted GitHub, Slack and IDE JSON files.
+- Created `processing/clean_events.py`.
+- Loaded event data from all three JSON files.
+- Combined the events into one unified dataset using Polars.
+- Validated required event fields.
+- Converted nested details objects into JSON strings.
+- Converted timestamp strings into datetime values.
+- Removed duplicate event IDs.
+- Sorted events chronologically.
+- Saved the cleaned dataset in Parquet format.
+- Verified the cleaned dataset contains seven events.
+- Checked the final DataFrame schema and event distribution.
+
+### Event Distribution
+|-----------|-------|
+| Source    | Events|
+|-----------|-------|
+| GitHub    | 2     |
+| IDE       | 3     |
+| Slack     | 2     |
+| **Total** | **7** |
+|-----------|-------|
+### Output File
+`data/processed/cleaned_developer_events.parquet`
+
+### Outcome
+Successfully implemented and tested the Polars-based event cleaning and transformation pipeline. The three extracted JSON datasets are combined into a unified, cleaned Parquet dataset.
+
+### Next Step
+Load the cleaned developer activity events into ClickHouse.
 **Project:** CogniStream  
 **Development Period:** 15 December 2026 – 11 January 2027  
 **Roadmap:** 28 Days

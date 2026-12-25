@@ -250,3 +250,32 @@ Event table creation and data ingestion will be completed in the next developmen
 - Total: 7 events
 
 The table was successfully created, populated and tested using ClickHouse SQL queries.
+### Polars Event Cleaning and Transformation
+
+**Script:** `processing/clean_events.py`
+
+**Input files:**
+- `data/processed/github_extracted.json`
+- `data/processed/slack_extracted.json`
+- `data/processed/ide_extracted.json`
+
+**Processing operations:**
+1. Read events from the three extracted JSON files.
+2. Validate the required event fields.
+3. Combine all events into a unified Polars DataFrame.
+4. Convert nested details objects into JSON strings.
+5. Convert timestamp strings into datetime values.
+6. Remove duplicate event IDs.
+7. Sort events chronologically.
+8. Save the cleaned dataset in Parquet format.
+
+**Output file:** `data/processed/cleaned_developer_events.parquet`
+
+**Verified result:**
+- Total events: 7
+- GitHub events: 2
+- Slack events: 2
+- IDE events: 3
+- Duplicate events removed: 0
+
+The cleaned dataset was successfully saved and read back using Polars. The final DataFrame contains six columns with the expected data types.
