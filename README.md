@@ -125,8 +125,15 @@ Successfully processed seven sample developer activity events using Polars.
 - Slack: 2 events
 - IDE: 3 events
 - Duplicate events removed: 0
+### Day 11 – Load Cleaned Events into ClickHouse
 
-**Week 2 Progress:** ClickHouse database setup, unified event storage, and Polars-based event cleaning and transformation have been completed. Loading cleaned data into ClickHouse and building initial dashboard metrics are the next tasks.
+- Connected the Python application to ClickHouse using clickhouse-connect.
+- Configured the ClickHouse password through the local .env file.
+- Created the developer_events_cleaned table.
+- Loaded cleaned developer event data from the Parquet file.
+- Verified that 7 records were available in ClickHouse.
+- Confirmed source distribution: GitHub – 2, IDE – 3, Slack – 2.
+- Implemented duplicate checking using event IDs to prevent repeated inserts.
 
 ### Current Implementation Status
 |---------------------------------------------|-----------------------------------------------------------------|

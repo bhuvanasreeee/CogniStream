@@ -1,12 +1,17 @@
-﻿services:
+﻿
+services:
   clickhouse:
     image: clickhouse/clickhouse-server:latest
     container_name: cognistream-clickhouse
+    environment:
+      CLICKHOUSE_SKIP_USER_SETUP: "1"
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
     ports:
-      - "8123:8123"
-      - "9000:9000"
+      - "127.0.0.1:8123:8123"
+      - "127.0.0.1:9000:9000"
     volumes:
       - clickhouse_data:/var/lib/clickhouse
+      - ./users.d:/etc/clickhouse-server/users.d:ro
     restart: unless-stopped
 
 volumes:

@@ -279,3 +279,26 @@ The table was successfully created, populated and tested using ClickHouse SQL qu
 - Duplicate events removed: 0
 
 The cleaned dataset was successfully saved and read back using Polars. The final DataFrame contains six columns with the expected data types.
+## Day 11 – ClickHouse Data Loading
+
+### Data Flow
+Cleaned Parquet File → Polars → Python Loader → ClickHouse
+
+### Destination Table
+developer_events_cleaned
+
+### Table Columns
+- event_id
+- developer_id
+- source
+- event_type
+- timestamp
+- details
+
+### Duplicate Prevention
+The loader checks existing event IDs before inserting new records.
+This prevents duplicate event IDs during repeated loading.
+
+### Connection Configuration
+ClickHouse credentials are loaded from the local .env file.
+The .env file is excluded from Git.

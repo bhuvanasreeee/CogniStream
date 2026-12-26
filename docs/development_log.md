@@ -225,6 +225,23 @@ Successfully implemented and tested the Polars-based event cleaning and transfor
 
 ### Next Step
 Load the cleaned developer activity events into ClickHouse.
+## Day 11 – Loading Cleaned Events into ClickHouse
+
+**Date:** 26 December 2026
+
+### Completed Work
+1. Configured Python connectivity using clickhouse-connect.
+2. Configured local ClickHouse credentials using environment variables.
+3. Created the developer_events_cleaned table.
+4. Developed processing/load_events_to_clickhouse.py.
+5. Loaded the cleaned Parquet dataset into ClickHouse.
+6. Verified 7 existing records.
+7. Confirmed duplicate checking skips previously inserted event IDs.
+
+### Result
+The cleaned developer events are available in ClickHouse.
+The Python loader can skip existing records when executed again.
+
 **Project:** CogniStream  
 **Development Period:** 15 December 2026 – 11 January 2027  
 **Roadmap:** 28 Days
