@@ -135,6 +135,16 @@ Successfully processed seven sample developer activity events using Polars.
 - Confirmed source distribution: GitHub – 2, IDE – 3, Slack – 2.
 - Implemented duplicate checking using event IDs to prevent repeated inserts.
 
+### Day 12 – Developer Analytics Dashboard
+- Improved the React dashboard with a custom responsive design.
+- Added colourful KPI cards for total events, unique developers, GitHub, IDE and Slack.
+- Integrated Recharts for data visualization.
+- Added an Events by Source bar chart.
+- Added an Event Distribution pie chart.
+- Created a Developer Activity Summary with coding, communication and repository activity indicators.
+- Verified the production build successfully.
+Note: Dashboard metrics currently use the verified sample event dataset. Live API integration is pending.
+
 ### Current Implementation Status
 |---------------------------------------------|-----------------------------------------------------------------|
 | Component                                   |                               Status                            |

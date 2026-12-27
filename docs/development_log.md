@@ -242,6 +242,27 @@ Load the cleaned developer activity events into ClickHouse.
 The cleaned developer events are available in ClickHouse.
 The Python loader can skip existing records when executed again.
 
+## Day 12 – Developer Analytics Dashboard
+
+**Date:** 27 December 2026
+
+### Completed Work
+1. Improved the React dashboard layout and styling.
+2. Added five KPI cards.
+3. Installed and integrated Recharts.
+4. Created an Events by Source bar chart.
+5. Created an Event Distribution pie chart.
+6. Added three Developer Activity Summary cards.
+7. Verified the dashboard in the browser.
+8. Successfully completed the production build.
+
+### Result
+The React dashboard displays verified sample event metrics and visual analytics.
+
+### Pending
+Connect the dashboard to the backend API for live database-driven metrics.
+
+
 **Project:** CogniStream  
 **Development Period:** 15 December 2026 – 11 January 2027  
 **Roadmap:** 28 Days

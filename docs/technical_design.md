@@ -302,3 +302,33 @@ This prevents duplicate event IDs during repeated loading.
 ### Connection Configuration
 ClickHouse credentials are loaded from the local .env file.
 The .env file is excluded from Git.
+
+Append:
+## Day 12 – Dashboard Visualization
+
+### Frontend
+- React
+- Vite
+- Recharts
+- Custom CSS
+
+### Dashboard Components
+- Total Events
+- Unique Developers
+- GitHub Events
+- IDE Events
+- Slack Events
+
+### Charts
+- Events by Source – Bar Chart
+- Event Distribution – Pie Chart
+
+### Activity Summary
+- Coding Activity
+- Communication Activity
+- Repository Activity
+
+### Data Status
+The dashboard currently uses verified sample event values.
+Live backend integration remains pending.
+
