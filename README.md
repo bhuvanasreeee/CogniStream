@@ -164,10 +164,16 @@ Note: Dashboard metrics currently use the verified sample event dataset. Live AP
 
 **Week 3 Status:** Database setup, event processing, data loading and dashboard development completed and validated.
 
+### Day 15 – Coding Session Detection
+- Defined initial coding-session and context-switch detection rules.
+- Implemented Python and Polars-based session detection.
+- Detected one completed coding session lasting 120 minutes.
+- Identified two potential context switches.
+- Generated CSV and Parquet session outputs.
+- Verified the generated results.
 
-### Current Implementation Status
-|---------------------------------------------|-----------------------------------------------------------------|
-| Component                                   |                               Status                            |
+|---------------------------------------------
+| Component                                      Status                            
 |---------------------------------------------|-----------------------------------------------------------------|
 | Python environment and project structure    |                              Completed                          |
 | Common event schema and sample datasets     |                              Completed                          |
@@ -178,18 +184,17 @@ Note: Dashboard metrics currently use the verified sample event dataset. Live AP
 | Daily extraction DAG                        | Implemented; manual run verified, scheduled reliability pending |
 | React + Vite frontend                       |                              Completed                          |
 | Tailwind CSS setup                          |                              Completed                          |
-| Tremor React installation and test          |                              Completed                          |
-| ClickHouse installation and configuration   |                              Completed                          |
-| ClickHouse database creation                |                              Completed                          |
-| Developer activity event table              |                              Completed                          |
-| Sample event insertion and SQL verification |                              Completed                          |
-| Polars processing pipeline                  |                              Upcoming                           |
-| Loading cleaned data into ClickHouse        |                              Upcoming                           |
-| Initial dashboard metrics                   |                              Upcoming                           |
-| Flow-state and context-switching analytics  |                              Upcoming                           |
-| FastAPI backend                             |                              Upcoming                           |
-| Final interactive dashboard                 |                              Upcoming                           |
-|---------------------------------------------|-----------------------------------------------------------------|
+| Tremor React installation and test              Completed  
+| ClickHouse installation and configuration       Completed     
+| ClickHouse database creation                    Completed                  
+| Developer activity event table                  Completed   
+| Sample event insertion and SQL verification     Completed   
+| Polars processing pipeline                       Upcoming                        
+| Loading cleaned data into ClickHouse             Upcoming       
+| Initial dashboard metrics                        Upcoming                        
+| Flow-state and context-switching analytics       Upcoming                         
+| FastAPI backend                                  Upcoming                           
+| Final interactive dashboard                      Upcoming                           
 ## 5. Project Structure
 
 ```text

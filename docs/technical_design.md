@@ -372,3 +372,31 @@ The React and Vite frontend production build completed successfully.
 The dashboard currently uses verified sample event values. Dynamic data retrieval through FastAPI and ClickHouse is planned for the backend integration phase.
 ### Week 3 Technical Outcome
 The database schema, sample dataset, Polars cleaning workflow, ClickHouse loading process and frontend analytics dashboard have been established and validated.
+
+## Day 15 – Coding Session Detection
+
+### Processing Approach
+The coding-session detection module reads cleaned developer events from the Parquet dataset using Polars.
+
+### Detection Logic
+- `coding_started` identifies session start.
+- `coding_stopped` identifies session end.
+- `message` and `mention` events inside a session are counted as potential context switches.
+- Session duration is calculated from start and end timestamps.
+
+### Output
+The module generates:
+- `coding_sessions.parquet`
+- `coding_sessions.csv`
+
+### Sample Validation
+|----------------------------|-------------|
+| Metric                     |   Result    |
+|----------------------------|-------------|
+| Completed sessions         | 1           |
+| Session duration           | 120 minutes |
+| Potential context switches | 2           |
+|----------------------------|-------------|
+
+### Limitations
+The module currently processes sample data. Potential context switches do not establish confirmed interruptions. Uninterrupted coding duration and advanced flow-state metrics remain future implementation tasks.

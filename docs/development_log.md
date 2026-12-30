@@ -320,6 +320,34 @@ Dynamic dashboard data retrieval through FastAPI remains pending.
 ### Week 3 Outcome
 The ClickHouse database, cleaned event dataset and React analytics dashboard are established and validated. The project is ready to proceed to the next development phase.
 
+## Day 15 – Coding Session Detection
+
+### Completed Work
+1. Reviewed developer activity events stored in ClickHouse.
+2. Classified coding, communication and repository events.
+3. Created `docs/flow_state_rules.md` to document initial detection rules.
+4. Implemented coding-session detection using Python and Polars.
+5. Identified coding session start and stop events.
+6. Calculated session duration and potential context switches.
+7. Exported session results into CSV and Parquet files.
+8. Verified the generated CSV output.
+
+### Validation Results
+- Developer: DEV001
+- Completed coding sessions: 1
+- Session duration: 120 minutes
+- Potential context switches: 2
+- Session status: Completed
+
+### Generated Files
+- `processing/detect_coding_sessions.py`
+- `data/processed/coding_sessions.csv`
+- `data/processed/coding_sessions.parquet`
+- `docs/flow_state_rules.md`
+
+### Limitations
+The current dataset contains only seven sample events. Communication events are treated as potential context switches, not confirmed interruptions. Actual uninterrupted coding duration is not yet calculated.
+
 
 **Project:** CogniStream  
 **Development Period:** 15 December 2026 – 11 January 2027  
