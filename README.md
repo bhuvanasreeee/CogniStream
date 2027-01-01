@@ -18,21 +18,21 @@ The project combines developer activity data from GitHub, Slack, and IDE events 
 **Note:** Activity logs provide estimates of focus and interruptions. They do not directly measure a person's thoughts or psychological cognitive load.
 
 ## 2. Technology Stack
-|----------------|--------------------------------------------|----------------------------------------------------|
-| Technology     |                Purpose                     |                     Status                         |
-|----------------|--------------------------------------------|----------------------------------------------------|
-| Python         | Data extraction and processing             |                   Implemented                      |
-| Apache Airflow | Workflow orchestration and scheduling      | Implemented; scheduled reliability testing pending |
-| ClickHouse     | Analytical database                        |             Installed and configured               |
-| Polars         | Data transformation and analytics          |                    Upcoming                        |
-| SQL            | Analytical queries                         |              Initial queries tested                |
-| React          | Frontend development                       |                   Implemented                      |
-| Vite           | Frontend development server and build tool |                   Implemented                      |
-| Tremor React   | Dashboard components                       |              Installed and tested                  |
-| Tailwind CSS   | Frontend styling                           |                   Configured                       |
-| FastAPI        | Backend API                                |                    Upcoming                        |
-| Git and GitHub | Version control                            |                   Implemented                      |
-|----------------|--------------------------------------------|----------------------------------------------------|
+|----------------|-------------------------------------------|------------------------------------------|
+| Technology     |                Purpose                    |          Status                          |
+|----------------|-------------------------------------------|------------------------------------------|
+| Python         | Data extraction and processing            |        Implemented                       |     
+| Apache Airflow | Workflow orchestration and scheduling     |Implemented;scheduled reliability testing |
+| ClickHouse     | Analytical database                       |   installed and configured               |
+| Polars         | Data transformation and analytics         |          Upcoming                        |
+| SQL            | Analytical queries                        |     Initial queries tested               |
+| React          | Frontend development                      |         Implemented                      |
+| Vite           | Frontend development server and build tool|         Implemented                      |
+| Tremor React   | Dashboard components                      |       Installed and tested               |
+| Tailwind CSS   | Frontend styling                          |          Configured                      |
+| FastAPI        | Backend API                               |           Upcoming                       |
+| Git and GitHub | Version control                           |          Implemented                     |
+|----------------|-------------------------------------------|------------------------------------------|
 ## 3. Project Architecture
 
 The planned data flow is:
@@ -172,29 +172,37 @@ Note: Dashboard metrics currently use the verified sample event dataset. Live AP
 - Generated CSV and Parquet session outputs.
 - Verified the generated results.
 
-|---------------------------------------------
-| Component                                      Status                            
-|---------------------------------------------|-----------------------------------------------------------------|
-| Python environment and project structure    |                              Completed                          |
-| Common event schema and sample datasets     |                              Completed                          |
-| GitHub extraction script                    |                              Completed                          |
-| Slack extraction script                     |                              Completed                          |
-| IDE extraction script                       |                              Completed                          |
-| Apache Airflow setup                        |                              Completed                          |
-| Daily extraction DAG                        | Implemented; manual run verified, scheduled reliability pending |
-| React + Vite frontend                       |                              Completed                          |
-| Tailwind CSS setup                          |                              Completed                          |
-| Tremor React installation and test              Completed  
-| ClickHouse installation and configuration       Completed     
-| ClickHouse database creation                    Completed                  
-| Developer activity event table                  Completed   
-| Sample event insertion and SQL verification     Completed   
-| Polars processing pipeline                       Upcoming                        
-| Loading cleaned data into ClickHouse             Upcoming       
-| Initial dashboard metrics                        Upcoming                        
-| Flow-state and context-switching analytics       Upcoming                         
-| FastAPI backend                                  Upcoming                           
-| Final interactive dashboard                      Upcoming                           
+### Day 16 – Context-Switching Analysis
+- Implemented context-switch analysis using Python and Polars.
+- Identified communication events within coding sessions.
+- Classified team messages and direct mentions separately.
+- Calculated elapsed time from session start.
+- Generated and verified CSV and Parquet reports.
+
+|--------------------------------------------|---------------------------------------------------------------|
+| Component                                  |     Status                                                    |
+|--------------------------------------------|---------------------------------------------------------------|
+| Python environment and project structure   |    Completed                                                  |
+| Common event schema and sample datasets    |    Completed                                                  |
+| GitHub extraction script                   |    Completed                                                  |
+| Slack extraction script                    |    Completed                                                  |
+| IDE extraction script                      |    Completed                                                   
+| Apache Airflow setup                       |    Completed                                                  
+| Daily extraction DAG                       |Implemented; manual run verified, scheduled reliability pending|
+| React + Vite frontend                      |    Completed                                                  |
+| Tailwind CSS setup                         |    Completed                                                  |
+| Tremor React installation and test         |    Completed                                                  |
+| ClickHouse installation and configuration  |    Completed                                                  |
+| ClickHouse database creation               |    Completed                                                  |
+| Developer activity event table             |    Completed                                                  |
+| Sample event insertion and SQL verification|    Completed                                                  |
+| Polars processing pipeline                 |     Upcoming                                                  |
+| Loading cleaned data into ClickHouse       |     Upcoming                                                  |
+| Initial dashboard metrics                  |     Upcoming                                       
+| Flow-state and context-switching analytics |     Upcoming                                                  |
+| FastAPI backend                            |     Upcoming                                                  |
+| Final interactive dashboard                |     Upcoming                                                  |
+|--------------------------------------------|---------------------------------------------------------------|
 ## 5. Project Structure
 
 ```text

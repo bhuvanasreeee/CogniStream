@@ -348,6 +348,34 @@ The ClickHouse database, cleaned event dataset and React analytics dashboard are
 ### Limitations
 The current dataset contains only seven sample events. Communication events are treated as potential context switches, not confirmed interruptions. Actual uninterrupted coding duration is not yet calculated.
 
+## Day 16 – Context-Switching Analysis
+
+### Completed Work
+1. Created a Python context-switch analysis module using Polars.
+2. Loaded cleaned developer events and detected coding sessions.
+3. Identified communication events occurring within coding sessions.
+4. Classified Slack messages as Team Messages.
+5. Classified direct mentions as Direct Mentions.
+6. Calculated elapsed time from coding-session start.
+7. Exported results into CSV and Parquet formats.
+8. Verified the generated CSV output.
+
+### Validation Results
+- Total potential context switches: 2
+- Team Messages: 1
+- Direct Mentions: 1
+- First event: 15 minutes after session start.
+- Second event: 45 minutes after session start.
+
+### Generated Files
+- `processing/analyze_context_switches.py`
+- `data/processed/context_switches.csv`
+- `data/processed/context_switches.parquet`
+
+### Limitations
+Communication events are potential context-switch indicators, not confirmed interruptions. The current analysis uses a small sample dataset.
+
+
 
 **Project:** CogniStream  
 **Development Period:** 15 December 2026 – 11 January 2027  

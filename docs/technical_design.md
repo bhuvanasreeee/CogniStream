@@ -400,3 +400,32 @@ The module generates:
 
 ### Limitations
 The module currently processes sample data. Potential context switches do not establish confirmed interruptions. Uninterrupted coding duration and advanced flow-state metrics remain future implementation tasks.
+
+## Day 16 – Context-Switching Analysis
+
+### Processing Logic
+The context-switch analysis module reads cleaned developer events and completed coding sessions.
+
+It identifies:
+- `message` events as Team Messages.
+- `mention` events as Direct Mentions.
+
+Only communication events occurring within a detected coding session are included.
+
+### Calculated Metric
+Minutes from session start are calculated using the communication event timestamp minus the session start timestamp.
+
+### Sample Results
+
+| Event | Category | Minutes from Start |
+|---|---|---:|
+| SL001 | Team Message | 15 |
+| SL002 | Direct Mention | 45 |
+
+### Output Files
+- `context_switches.csv`
+- `context_switches.parquet`
+
+### Limitation
+These events indicate potential context switches. They do not prove that coding activity stopped or measure the actual interruption duration.
+Save all three files.
