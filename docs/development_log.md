@@ -375,6 +375,33 @@ The current dataset contains only seven sample events. Communication events are 
 ### Limitations
 Communication events are potential context-switch indicators, not confirmed interruptions. The current analysis uses a small sample dataset.
 
+## Day 17 – Flow-State Metrics Calculation
+
+### Completed Work
+1. Created a flow metrics calculation module using Python and Polars.
+2. Loaded cleaned developer events, coding sessions and context-switch records.
+3. Calculated coding-session duration.
+4. Counted coding events within each session.
+5. Calculated potential context-switch frequency per hour.
+6. Exported results into CSV and Parquet formats.
+7. Verified the generated CSV output.
+
+### Validation Results
+- Developer: DEV001
+- Sessions analyzed: 1
+- Session duration: 120 minutes
+- Coding events: 3
+- Potential context switches: 2
+- Potential switches per hour: 1.0
+
+### Generated Files
+- `processing/calculate_flow_metrics.py`
+- `data/processed/flow_metrics.csv`
+- `data/processed/flow_metrics.parquet`
+
+### Limitations
+These are sample-based activity metrics, not scientifically validated flow-state measurements. More developer activity data is required for meaningful analysis.
+
 
 
 **Project:** CogniStream  

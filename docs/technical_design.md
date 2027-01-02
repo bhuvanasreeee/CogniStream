@@ -429,3 +429,36 @@ Minutes from session start are calculated using the communication event timestam
 ### Limitation
 These events indicate potential context switches. They do not prove that coding activity stopped or measure the actual interruption duration.
 Save all three files.
+
+## Day 17 – Flow-State Metrics Calculation
+
+### Processing Logic
+The flow metrics module combines cleaned developer events, coding-session records and context-switch analysis.
+
+### Calculated Metrics
+- Session duration in minutes.
+- Number of coding events.
+- Number of potential context switches.
+- Potential context switches per hour.
+
+### Calculation
+Potential context switches per hour:
+
+`(Potential Context Switches / Session Duration in Minutes) * 60`
+
+### Sample Results
+|-----------------------------|-------------|
+| Metric                      |   Result    |
+|-----------------------------|-------------|
+| Session duration            | 120 minutes |
+| Coding events               | 3           |
+| Potential context switches  | 2           |
+| Potential switches per hour | 1.0         |
+|-----------------------------|-------------|
+
+### Output Files
+- `flow_metrics.csv`
+- `flow_metrics.parquet`
+
+### Limitation
+The calculated metrics describe recorded activity patterns. They do not directly measure psychological flow or actual uninterrupted coding time.

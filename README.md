@@ -179,30 +179,37 @@ Note: Dashboard metrics currently use the verified sample event dataset. Live AP
 - Calculated elapsed time from session start.
 - Generated and verified CSV and Parquet reports.
 
-|--------------------------------------------|---------------------------------------------------------------|
-| Component                                  |     Status                                                    |
-|--------------------------------------------|---------------------------------------------------------------|
-| Python environment and project structure   |    Completed                                                  |
-| Common event schema and sample datasets    |    Completed                                                  |
-| GitHub extraction script                   |    Completed                                                  |
-| Slack extraction script                    |    Completed                                                  |
-| IDE extraction script                      |    Completed                                                   
-| Apache Airflow setup                       |    Completed                                                  
-| Daily extraction DAG                       |Implemented; manual run verified, scheduled reliability pending|
-| React + Vite frontend                      |    Completed                                                  |
-| Tailwind CSS setup                         |    Completed                                                  |
-| Tremor React installation and test         |    Completed                                                  |
-| ClickHouse installation and configuration  |    Completed                                                  |
-| ClickHouse database creation               |    Completed                                                  |
-| Developer activity event table             |    Completed                                                  |
-| Sample event insertion and SQL verification|    Completed                                                  |
-| Polars processing pipeline                 |     Upcoming                                                  |
-| Loading cleaned data into ClickHouse       |     Upcoming                                                  |
-| Initial dashboard metrics                  |     Upcoming                                       
-| Flow-state and context-switching analytics |     Upcoming                                                  |
-| FastAPI backend                            |     Upcoming                                                  |
-| Final interactive dashboard                |     Upcoming                                                  |
-|--------------------------------------------|---------------------------------------------------------------|
+### Day 17 – Flow-State Metrics
+- Implemented flow metrics calculation using Python and Polars.
+- Calculated coding-session duration and coding event counts.
+- Calculated potential context-switch frequency per hour.
+- Generated CSV and Parquet reports.
+- Verified the calculated results.
+
+|--------------------------------------------|------------------------------------------------------|
+| Component                                  |     Status                                           |
+|--------------------------------------------|------------------------------------------------------|
+| Python environment and project structure   |    Completed                                         |
+| Common event schema and sample datasets    |    Completed                                         |
+| GitHub extraction script                   |    Completed                                         |
+| Slack extraction script                    |    Completed                                         |  
+| IDE extraction script                      |    Completed                                         |
+| Apache Airflow setup                       |    Completed                                         |
+| Daily extraction DAG                       |Implemented;manual run verified,scheduled reliability |
+| React + Vite frontend                      |    Completed                                         |
+| Tailwind CSS setup                         |    Completed                                         |
+| Tremor React installation and test         |    Completed                                         |  
+| ClickHouse installation and configuration  |    Completed                                         |
+| ClickHouse database creation               |    Completed                                         |
+| Developer activity event table             |    Completed                                         | 
+| Sample event insertion and SQL verification|    Completed                                         |   
+| Polars processing pipeline                 |     Upcoming                                         |  
+| Loading cleaned data into ClickHouse       |     Upcoming                                         |   
+| Initial dashboard metrics                  |     Upcoming                                         |
+| Flow-state and context-switching analytics |     Upcoming                                         |  
+| FastAPI backend                            |     Upcoming                                         |  
+| Final interactive dashboard                |     Upcoming                                         |
+|--------------------------------------------|------------------------------------------------------|
 ## 5. Project Structure
 
 ```text
